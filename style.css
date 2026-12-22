@@ -1,0 +1,61 @@
+@font-face{font-family:Shrikhand;src:url(fonts/shrikhand-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Rubik;font-weight:500;src:url(fonts/rubik-latin-500-normal.woff2);font-display:swap}
+@font-face{font-family:Rubik;font-weight:700;src:url(fonts/rubik-latin-700-normal.woff2);font-display:swap}
+
+/* One palette on purpose: the race runs from midday to night, whatever the device theme. */
+:root{color-scheme:light;--ink:#241f4a;--sun:#ffd23f;--red:#c4301f;--cream:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#ffc933}
+body{color:var(--ink);font:500 17px/1.45 Rubik,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+h1,h2{font:400 38px/1.05 Shrikhand,Georgia,serif;margin:0}
+p{margin:0}
+.small{font-size:15px}
+
+button{font:700 17px/1.1 Rubik,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid currentColor;border-radius:8px;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+dialog button:focus-visible{outline-color:var(--red)}
+.go{background:var(--sun);color:var(--ink);border-color:var(--ink);box-shadow:0 5px 0 var(--ink);font-size:21px;min-height:58px;padding:10px 32px}
+.go:hover{background:#ffde70}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.row button:not(.go):hover{background:#ffffff2b}
+
+#hud{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,640px);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:grid;grid-template-columns:1.1fr 1.4fr .7fr 74px 44px;gap:8px;align-items:center;background:var(--ink);color:var(--cream);pointer-events:none}
+@media(min-width:641px){#hud{border-radius:0 0 14px 14px}}
+#hud b{display:block;font:400 27px/1 Shrikhand,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hud span{font-size:14px;line-height:1.2;white-space:nowrap}
+#cards{display:flex;gap:6px}
+#cards i{width:20px;height:30px;border:2px solid #fffaf080;border-radius:4px}
+#cards i.on{background:#ff3b2f;border-color:#fff;transform:rotate(-7deg)}
+.icon{pointer-events:auto;padding:0;width:44px;height:44px}
+.icon svg{width:22px;stroke:currentColor;stroke-width:4;stroke-linecap:round;fill:none;vertical-align:middle}
+.menu #hud,.over #hud{display:none}
+#lesson{position:fixed;top:calc(96px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:min(100% - 28px,460px);display:grid;gap:8px;justify-items:center;pointer-events:none}
+#coach{padding:12px 18px;border-radius:10px;background:var(--cream);font-weight:700;font-size:18px;line-height:1.3;text-align:center;text-wrap:balance}
+#skipBtn{pointer-events:auto;background:var(--ink);color:var(--cream);font-size:15px}
+
+#menu{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;pointer-events:none;overflow:auto}
+.menu #menu{display:flex}
+#menu>*{pointer-events:auto}
+#menu h1{font-size:clamp(46px,min(15vw,13vh),118px);line-height:.92;max-width:7.5em;padding:clamp(14px,4vh,44px) 12px 0;transform:rotate(-3deg);text-wrap:balance;-webkit-text-stroke:.2em var(--cream);paint-order:stroke fill;stroke-linejoin:round}
+@media(min-width:900px) and (min-height:561px){#menu h1{max-width:none;font-size:min(8.4vw,15vh)}}
+.deck{width:100%;padding:clamp(14px,3vh,26px) 16px calc(clamp(14px,3vh,26px) + env(safe-area-inset-bottom,0px));display:grid;gap:14px;justify-items:center;background:var(--red);color:var(--cream);border-top:8px solid var(--cream)}
+.deck p{max-width:35em;text-wrap:balance}
+
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,540px);max-height:100%;overflow:auto;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;justify-items:center;text-align:center;background:var(--red);color:var(--cream);border:solid var(--cream);border-width:8px 0 0}
+@media(min-width:541px){.sheet{border-width:6px;border-radius:18px;bottom:20px}}
+.sheet p{text-wrap:balance}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:0}
+dl div{display:flex;flex-direction:column-reverse}
+dd{margin:0;font:400 42px/1.1 Shrikhand,Georgia,serif;color:var(--sun);white-space:nowrap}
+
+dialog{width:min(100% - 24px,520px);max-height:calc(100% - 24px);overflow:auto;padding:24px 22px;border:6px solid var(--red);border-radius:16px;background:var(--cream);color:var(--ink)}
+dialog::backdrop{background:#241f4ab3}
+dialog ol{padding-left:22px;margin:14px 0}
+dialog li{margin-bottom:8px}
+.keys{margin-top:8px;font-size:15px}
+dialog form{margin-top:20px}
+@media(max-height:560px){.sheet,.deck{gap:8px;padding-block:10px}.go{min-height:46px;font-size:18px}h2{font-size:28px}dd{font-size:30px}#menu h1{font-size:44px;max-width:none;padding-top:8px}#lesson{top:78px;display:flex;align-items:center;max-width:calc(100% - 20px)}#coach{font-size:15px;padding:6px 12px}#skipBtn{white-space:nowrap}}
+@media(max-width:380px){#hud{grid-template-columns:1fr 1.3fr .6fr 62px 44px;gap:6px;padding-inline:10px}#hud b{font-size:23px}#hud span{font-size:13px}#cards i{width:17px;height:26px}}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grand Theft Walking</title>
+<meta name="claude:search" content="A free browser rhythm racing game about competitive race walking. Step left and right on the beat, overtake eleven rivals over 500 metres, steal their hats and wear them in a stack, and slow to a legal walk whenever a judge lowers the newspaper. Illustrated side-scrolling city in yellow and red with a walking bass soundtrack. Also: speed walking game, hat stealing arcade game.">
+<meta name="description" content="A 500 metre walking race. Step on the beat, steal every hat, and never let a judge see you run.">
+<meta property="og:title" content="Grand Theft Walking">
+<meta property="og:description" content="Step on the beat, steal every hat, and never let a judge see you run.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffc933">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu">
+<canvas id="scene" tabindex="0" aria-label="The race. Press the left and right arrow keys in turn, on the beat, to walk. Press Space to steal a hat."></canvas>
+
+<header id="hud">
+  <div><b id="place">12th</b><span>of 12</span></div>
+  <div><b id="clock">0:00</b><span id="metres">500 m to go</span></div>
+  <div><b id="hats">0</b><span>hats</span></div>
+  <div id="cards" role="img" aria-label="No red cards"><i></i><i></i><i></i></div>
+  <button id="pauseBtn" class="icon" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14"/></svg></button>
+</header>
+<div id="lesson" hidden><p id="coach" aria-live="polite"></p><button id="skipBtn">Skip warm-up</button></div>
+
+<main id="menu">
+  <h1>Grand Theft Walking</h1>
+  <div class="deck">
+    <p>One 500 metre walking race. Eleven rivals in very nice hats. Take the lead, take the hats, and never let a judge see you run.</p>
+    <button id="startBtn" class="go">Start walking</button>
+    <div class="row">
+      <button id="howBtn">How to play</button>
+      <button class="soundBtn">Sound on</button>
+    </div>
+    <p class="small" id="bestLine"></p>
+  </div>
+</main>
+
+<section id="paused" class="sheet" hidden>
+  <h2>Standing still</h2>
+  <button id="resumeBtn" class="go">Keep walking</button>
+  <div class="row"><button id="quitBtn">Quit race</button><button class="soundBtn">Sound on</button></div>
+</section>
+
+<section id="over" class="sheet" hidden aria-live="polite">
+  <h2 id="rank"></h2>
+  <p id="rankLine"></p>
+  <dl>
+    <div><dt>Place</dt><dd id="endPlace"></dd></div>
+    <div><dt>Hats</dt><dd id="endHats"></dd></div>
+    <div><dt id="endTimeLabel">Time</dt><dd id="endTime"></dd></div>
+  </dl>
+  <p class="small" id="detail"></p>
+  <button id="againBtn" class="go">Race again</button>
+  <div class="row"><button id="shareBtn">Copy result</button><button id="homeBtn">Main menu</button></div>
+</section>
+
+<dialog id="howto" aria-labelledby="howH">
+  <h2 id="howH">How to play</h2>
+  <ol>
+    <li><b>Walk.</b> Tap left, right, left, right as the ring closes on each shoe. Staying on the beat makes you faster and fills your puff.</li>
+    <li><b>Steal.</b> When you draw level with a rival, tap the hat button. Losing a hat slows them down.</li>
+    <li><b>Run, quietly.</b> Tapping much faster than the beat makes you run. It burns puff, and it is completely illegal.</li>
+    <li><b>Watch the judges.</b> While the newspaper is up, anything goes. When it comes down, walk nicely and keep your hands to yourself.</li>
+  </ol>
+  <p>A red card also costs you your top hat. Three red cards and you are out.</p>
+  <p class="keys">Keyboard: left and right arrows (or A and D) to walk, Space to steal, Esc to pause.</p>
+  <form method="dialog" class="row"><button id="practiceBtn" type="button" class="go">Warm up</button><button>Close</button></form>
+</dialog>
+
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
